@@ -2,9 +2,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-char data[4];
-char txt[16] = "Hello";
-
 extern uint32_t _sidata;
 extern uint32_t _sdata;
 extern uint32_t _edata;
@@ -38,19 +35,47 @@ void _init_start()
     while(1){};
 }
 
+#define _IO                     *(volatile uint32_t*)
+
+#define BASE_ADDRESS            0x40000000
+#define RCC_BASE                (BASE_ADDRESS + 0x23800)
+#define RCC_AHB1ENR             _IO(RCC_BASE + 0x30)
+#define RCC_AHB1ENR_GPIOA_EN    (1U << 0)
+
+
+#define GPIOA_BASE              (BASE_ADDRESS + 0x20000)
+#define GPIOA_MODER             _IO(GPIOA_BASE + 0x00)
+
+#define GPIO_MODER_PIN5_POS     (10)     
+#define GPIOA_ODR               _IO(GPIOA_BASE + 0x14)
+#define GPIOA_ODR_PIN5          (1U << 5)
+
+#define GPIO_BSRR              _IO( GPIOA_BASE +  0x18)
+
+#define LD1_SET                 (1U << 5)
+#define LD1_RESET               (1U << 21)
+
 void main(void)
 {
-    int x = 0;
-    char* txt_cpy;
 
-    strcpy(txt, "World");
+    RCC_AHB1ENR |= RCC_AHB1ENR_GPIOA_EN;            // enable clock for GPIOA
+    GPIOA_MODER |= (1U << GPIO_MODER_PIN5_POS);     // set gpio A pin 5 as output mode
 
-    // txt_cpy = (char*)malloc(16);
-    // strcpy(txt_cpy, txt); 
+    GPIO_BSRR = LD1_SET;                            // For atomic set pin
 
+    for (volatile int i = 0; i < 900000; i++)
+    {
+        /* code */
+    }
+    GPIO_BSRR = LD1_RESET;                          // For atomic reset pin
+    
     while(1)
     {
-        x++;
-        data[0] = x;
+        GPIOA_ODR ^= GPIOA_ODR_PIN5;
+        for (volatile int i = 0; i < 900000; i++)
+        {
+            /* code */
+        }
+        
     }
 }
