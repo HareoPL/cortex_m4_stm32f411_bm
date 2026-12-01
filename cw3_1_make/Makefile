@@ -13,15 +13,24 @@ TARGET 		:= main
 # LIBS		:= -lc -lnosys
 LIBS		:= 
 
+SRCS_C		:= $(wildcard *.c)
+SRCS_S		:= $(wildcard *.s)
 
+OBJS		:= $(SRCS_S:.s=.o) $(SRCS_C:.c=.o)
 all: $(TARGET).bin	
-
 	
 $(TARGET).bin: $(TARGET).elf
 	$(OBJCOPY) -O binary $< $@
 
-$(TARGET).elf: main.c syscalls.c sysmem.c startup.s
-	$(CC) $(CFLAGS) $^ -Wl,$(LDFLAGS) $(LIBS) -o $@
+$(TARGET).elf: $(OBJS) linker.ld
+	$(CC) $(CFLAGS) $(OBJS) -Wl,$(LDFLAGS) $(LIBS) -o $@
+
+%.o : %.s
+	$(CC) $(CFLAGS) -c $< -o $@
+# -c pojedyncze pliki obiektowe .o
+
+%.o : %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clear:
-	rm *.elf *.bin
+	rm *.elf *.bin *.o
