@@ -4,6 +4,7 @@ MEMORY
     RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K
 }
 
+_Min_Stack_Size = 0x400;
 _estack = ORIGIN(RAM) + LENGTH(RAM);
 
 SECTIONS /* kolejnosc ma znaczenie, do flash bedzie wgrywane po kolei czyli isr_vector bedzie na pierwszych bajtach. */
@@ -39,4 +40,12 @@ SECTIONS /* kolejnosc ma znaczenie, do flash bedzie wgrywane po kolei czyli isr_
         _ebss = .;
         __bss_end__ = _ebss;
     } > RAM
+
+    . = ALIGN(8);
+    end = .;
+    _end = .;
+    _end_ = .;
+    __end__ = .;
+
+
 }
