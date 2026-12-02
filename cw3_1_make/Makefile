@@ -7,7 +7,16 @@ OBJDUMP 	:= $(PREFIX)-objdump
 OBJCOPY 	:= $(PREFIX)-objcopy
 GDB 		:= $(PREFIX)-gdb
 
-CFLAGS 		:= -mcpu=cortex-m4 -mthumb -g -fno-builtin --specs=nano.specs # -nostdlib
+COMMON_DIR := ../common
+CMSIS_CORE := ../common/cmsis/CMSIS/Core/Include
+CMSIS_DEV  := ../common/cmsis-device-f4/Include
+
+CFLAGS 		:= -mcpu=cortex-m4 -mthumb -g -fno-builtin --specs=nano.specs  # -nostdlib
+CFLAGS 		+= -DSTM32F411xE \
+			-I$(CMSIS_CORE) \
+			-I$(CMSIS_DEV) \
+			-I$(COMMON_DIR)
+
 LDFLAGS		:= -Tlinker.ld
 TARGET 		:= main
 # LIBS		:= -lc -lnosys

@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "name": "ARM Cortex-M4",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/common/cmsis/CMSIS/Core/Include",
+                "${workspaceFolder}/common/cmsis-device-f4/Include",
+                "${workspaceFolder}/common"
+            ],
+            "defines": [
+                "STM32F411xE"
+            ],
+            "compilerPath": "arm-none-eabi-gcc",
+            "compilerArgs": [
+                "-mcpu=cortex-m4",
+                "-mthumb"
+            ],
+            "cStandard": "c11",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ],
+    "version": 4
+}
