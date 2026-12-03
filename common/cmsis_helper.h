@@ -1,10 +1,7 @@
-#ifndef CMSIS_HELPER_H_
-#define CMSIS_HELPER_H_
-
 #define FILL_REG(REG, BITS, VAL) {						\
 	REG &= ~BITS;										\
 	REG |= ((VAL << BITS##_Pos) & BITS);				\
 }
-         
 
-#endif  /* CMSIS_HELPER_H_ */
+#define GPIO_MODER_AF 2U
+#define GPIO_AF_USART 7U

@@ -17,8 +17,11 @@
             ],
             "device": "STM32F411RETx",
             "gdbPath": "arm-none-eabi-gdb",
-            "svdFile": "${workspaceFolder}/STM32F411.svd"
-            
+            "svdFile": "${workspaceFolder}/STM32F411.svd",
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 10
+            }
         }
     ]
 }

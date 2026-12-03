@@ -6,7 +6,8 @@
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/common/cmsis/CMSIS/Core/Include",
                 "${workspaceFolder}/common/cmsis-device-f4/Include",
-                "${workspaceFolder}/common"
+                "${workspaceFolder}/common",
+                "${workspaceFolder}/common/hal/inc"
             ],
             "defines": [
                 "STM32F411xE"
